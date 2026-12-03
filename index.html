@@ -3,195 +3,404 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MARC · Long-Horizon Inertial Trajectory Reconstruction</title>
-  <meta name="description" content="Benchmark results and interactive trajectory replay across OFFICEIO, RoNIN, and Suite-IN++." />
+  <title>MARC — Motion-Aligned Calibration for Long-Horizon Wearable Inertial Odometry</title>
+  <meta name="description" content="Plug-and-play motion-aligned calibration delivering sub-2m ATE over hour-scale indoor trajectories and consistent gains across 10 diverse inertial odometry architectures." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("marc-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#top">MARC</a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#demo">Demo</a>
-        <a href="#benchmarks">Results</a>
-        <a href="#drift">Drift</a>
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">MARC</span>
+        <span class="brand-sub">Inertial Odometry</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demo">Live Replay</a>
+        <a href="#benchmarks">10-Host Benchmarks</a>
+        <a href="#drift">Hour-Scale Drift</a>
+        <a href="#overview">Method</a>
         <a href="#datasets">Datasets</a>
       </nav>
-      <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn" type="button" title="Toggle Light / Dark theme" aria-label="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle Light/Dark theme" title="Switch Light / Dark Mode">
+          <span class="theme-icon" id="theme-icon">☾</span>
+          <span class="theme-label" id="theme-label">Dark</span>
         </button>
-        <a class="gh-link" href="https://github.com/fanzhaorui744/-MARC-Motion-Aligned-Residual-Correction-" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
+        <a class="nav-cta" href="#demo">Interactive Demo ↓</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Compact Editorial Title Strip -->
-    <section class="title-block">
+    <!-- Hero -->
+    <section class="hero">
       <div class="container">
-        <div class="title-row">
-          <div>
-            <h1>MARC</h1>
-            <p class="subtitle">Long-Horizon Inertial Trajectory Reconstruction</p>
-          </div>
-          <div class="stat-strip">
-            <span><strong>-67.9%</strong> ATE vs. TartanIMU</span>
-            <span class="sep">/</span>
-            <span><strong>-53.2%</strong> 38–59m Drift</span>
-            <span class="sep">/</span>
-            <span><strong>-64.0%</strong> RTE-60s vs. CoWear</span>
-            <span class="sep">/</span>
-            <span><strong>11/11</strong> Unseen Users</span>
-          </div>
+        <div class="hero-badge">
+          <span class="badge-pulse" aria-hidden="true"></span>
+          <span>Plug-and-Play Inertial Refinement · Multi-Device &amp; Single-Smartphone</span>
+        </div>
+        <h1 class="hero-title">
+          Motion-Aligned Calibration for <span class="gradient-text">Hour-Scale Wearable Odometry</span>
+        </h1>
+        <p class="hero-lead">
+          Purely inertial human dead reckoning suffers severe heading windup and scale drift over extended sessions.
+          <strong>MARC</strong> sits cleanly atop frozen pre-trained odometry backbones to cut 59-minute indoor drift by
+          <strong>80%+</strong> and improve <strong>10 / 10</strong> diverse RoNIN architectures with zero external beacons, maps, or cameras.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#demo" class="btn btn-primary">Launch Interactive Replay</a>
+          <a href="#benchmarks" class="btn btn-ghost">Explore 10-Host SOTA Suite</a>
+          <a href="#drift" class="btn btn-ghost">Inspect 38–59 min Drift Curves</a>
+        </div>
+
+        <div id="kpi-strip" class="kpi-strip" aria-live="polite">
+          <article class="kpi-card" data-accent="cyan">
+            <div class="kpi-val">-82.3%</div>
+            <div class="kpi-label">ATE Reduction vs. TartanIMU</div>
+            <div class="kpi-detail">8.02 m → 1.42 m on OFFICEIO (All 8)</div>
+          </article>
+          <article class="kpi-card" data-accent="emerald">
+            <div class="kpi-val">-80.1%</div>
+            <div class="kpi-label">Long-Horizon Drift Reduction</div>
+            <div class="kpi-detail">10.66 m → 2.12 m over 38–59 min</div>
+          </article>
+          <article class="kpi-card" data-accent="sky">
+            <div class="kpi-val">10 / 10</div>
+            <div class="kpi-label">RoNIN Hosts Improved</div>
+            <div class="kpi-detail">EqNIO O(2) 6.44 → 5.84 m (5.32 m full)</div>
+          </article>
+          <article class="kpi-card" data-accent="amber">
+            <div class="kpi-val">-74.7%</div>
+            <div class="kpi-label">60s Drift Reduction vs. CoWear</div>
+            <div class="kpi-detail">1.70 m → 0.43 m RTE-60s (Paired-5)</div>
+          </article>
+          <article class="kpi-card" data-accent="violet">
+            <div class="kpi-val">72.4%</div>
+            <div class="kpi-label">Unseen-User Win Rate</div>
+            <div class="kpi-detail">92 / 127 seqs · 8 / 11 unseen users</div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Primary Interactive Trajectory Demo (Above the Fold) -->
-    <section id="demo" class="demo-section">
-      <div class="container">
-        <div class="demo-shell">
-          <!-- Dataset & Sequence Selector -->
-          <div class="demo-top-bar">
-            <div class="ds-tabs" role="tablist" aria-label="Dataset">
-              <button class="ds-tab active" data-dataset="officeio" type="button">OFFICEIO</button>
-              <button class="ds-tab" data-dataset="ronin" type="button">RoNIN</button>
-              <button class="ds-tab" data-dataset="suiteinpp" type="button">Suite-IN++</button>
-            </div>
-            <div class="seq-bar" id="seqBar" role="tablist" aria-label="Sequence"></div>
-          </div>
-
-          <!-- Method Reveal Toggles -->
-          <div class="method-bar">
-            <div class="method-pills" id="methodPills"></div>
-            <div class="method-actions">
-              <button class="text-btn" id="presetAllBtn" type="button">All</button>
-              <button class="text-btn" id="presetGtOnlyBtn" type="button">GT only</button>
-              <button class="text-btn" id="presetOursVsBestBtn" type="button">MARC vs. Base</button>
-            </div>
-          </div>
-
-          <!-- Canvas Controls -->
-          <div class="toolbar">
-            <div class="seq-meta">
-              <span class="seq-title" id="activeSeqTitle">Loading...</span>
-              <span class="seq-sub" id="activeSeqSub"></span>
-            </div>
-            <div class="toolbar-right">
-              <div class="seg-group" role="group" aria-label="View mode">
-                <button class="mode-btn active" data-mode="overlay" type="button">2D Map</button>
-                <button class="mode-btn" data-mode="split" type="button">Split</button>
-                <button class="mode-btn" data-mode="heatmap" type="button">Heatmap</button>
-              </div>
-              <div class="seg-group">
-                <button class="toggle-btn active" id="toggleComet" type="button" title="Highlight recent trajectory window over faint history">Comet</button>
-                <button class="toggle-btn active" id="toggleTethers" type="button" title="Show live error tethers to Ground Truth">Tethers</button>
-                <button class="toggle-btn active" id="toggleRoom" type="button" title="Show true room boundary and concentric error rings">Room</button>
-                <button class="toggle-btn" id="toggleFollow" type="button">Follow</button>
-                <button class="action-btn" id="resetCamBtn" type="button">Reset</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Stage: 2D Canvas + Live Leaderboard & Error Curve -->
-          <div class="stage-grid">
-            <div class="canvas-panel">
-              <div class="canvas-wrap" id="canvasWrap">
-                <canvas id="trajCanvas"></canvas>
-                <div class="heatmap-colorbar" id="heatmapColorbar" hidden>
-                  <span>0 m</span>
-                  <div class="colorbar-grad"></div>
-                  <span id="heatmapMaxLabel">10+ m</span>
-                </div>
-                <div class="canvas-hint">Drag to pan · Scroll to zoom</div>
-              </div>
-
-              <div class="playback-bar">
-                <div class="pb-left">
-                  <button class="pb-btn" id="playPauseBtn" type="button" aria-label="Play or pause">
-                    <svg class="ic-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" hidden><polygon points="6,4 20,12 6,20"></polygon></svg>
-                    <svg class="ic-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-                  </button>
-                  <button class="pb-btn" id="restartBtn" type="button" title="Replay from start" aria-label="Restart">
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
-                      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
-                      <path d="M3 3v5h5"></path>
-                    </svg>
-                  </button>
-                  <div class="speed-group" role="group" aria-label="Speed">
-                    <button class="spd-btn" data-speed="0.5" type="button">0.5×</button>
-                    <button class="spd-btn active" data-speed="1" type="button">1×</button>
-                    <button class="spd-btn" data-speed="2" type="button">2×</button>
-                    <button class="spd-btn" data-speed="5" type="button">5×</button>
-                    <button class="spd-btn" data-speed="10" type="button">10×</button>
-                  </div>
-                </div>
-                <div class="pb-scrubber">
-                  <input type="range" id="timeSlider" min="0" max="1000" value="0" aria-label="Timeline" />
-                </div>
-                <div class="pb-clock" id="timeClock">00:00 / 00:00</div>
-              </div>
-            </div>
-
-            <aside class="telemetry-panel">
-              <div class="hud-block">
-                <div class="hud-head">
-                  <span>Live Error &amp; ATE</span>
-                  <span class="hud-dist" id="hudDist">0 / 0 m</span>
-                </div>
-                <div class="leaderboard" id="liveLeaderboard"></div>
-              </div>
-
-              <div class="hud-block hud-chart-block">
-                <div class="hud-head">
-                  <span>Position Error e(t)</span>
-                </div>
-                <canvas id="errChartCanvas"></canvas>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Results -->
-    <section id="benchmarks" class="section">
+    <!-- Interactive Trajectory Replay -->
+    <section id="demo" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Results</h2>
-          <div class="bench-tabs" role="tablist" aria-label="Benchmark">
-            <button class="bench-tab active" data-bench="officeio" type="button">OFFICEIO</button>
-            <button class="bench-tab" data-bench="ronin" type="button">RoNIN</button>
-            <button class="bench-tab" data-bench="suiteinpp" type="button">Suite-IN++</button>
+          <div>
+            <span class="eyebrow">Interactive Trajectory Playback &amp; Error Heatmap</span>
+            <h2>Real Ground-Truth Trajectories Across Three Benchmarks</h2>
+            <p class="section-desc">
+              Compare every baseline against ground truth from shared origin <code>(0.0, 0.0)</code>, or switch to
+              <strong>Side-by-Side Heatmap</strong> to visualize instantaneous 2D position error along the entire path.
+            </p>
+          </div>
+          <div id="dataset-tabs" class="pill-group" role="tablist" aria-label="Dataset selector"></div>
+        </div>
+
+        <div class="replay-shell">
+          <div class="replay-toolbar">
+            <div class="toolbar-left">
+              <div id="sequence-select-wrap" class="seq-chips" role="listbox" aria-label="Sequence selector"></div>
+            </div>
+            <div class="toolbar-right">
+              <div class="view-toggle" role="group" aria-label="Visualization mode">
+                <button type="button" id="mode-overlay" class="view-btn active" data-view="overlay">Overlay</button>
+                <button type="button" id="mode-heatmap" class="view-btn" data-view="heatmap">Side-by-Side Heatmap</button>
+              </div>
+              <button type="button" id="btn-play" class="ctrl-btn ctrl-primary" aria-label="Play or pause trajectory">⏸ Pause</button>
+              <button type="button" id="btn-reset" class="ctrl-btn" aria-label="Reset replay">↺ Reset</button>
+              <div class="speed-group" role="group" aria-label="Playback speed">
+                <button type="button" class="spd-btn" data-speed="1">1×</button>
+                <button type="button" class="spd-btn active" data-speed="6">6×</button>
+                <button type="button" class="spd-btn" data-speed="16">16×</button>
+                <button type="button" class="spd-btn" data-speed="36">36×</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="seq-meta-bar">
+            <div class="seq-title-block">
+              <h3 id="seq-title">Loading sequence…</h3>
+              <span id="seq-subtitle" class="seq-sub"></span>
+            </div>
+            <div class="seq-stats">
+              <div class="stat-pill"><span>Duration</span><strong id="stat-dur">--</strong></div>
+              <div class="stat-pill"><span>Path Length</span><strong id="stat-len">--</strong></div>
+              <div class="stat-pill"><span>MARC ATE</span><strong id="stat-ate" class="text-accent">--</strong></div>
+              <div class="stat-pill"><span>Error Gain</span><strong id="stat-gain" class="text-accent">--</strong></div>
+              <div class="stat-pill" id="stat-live-err-wrap"><span>Live 2D Err</span><strong id="stat-live-err">--</strong></div>
+            </div>
+          </div>
+
+          <!-- Overlay Canvas -->
+          <div id="overlay-stage" class="canvas-stage">
+            <canvas id="traj-canvas"></canvas>
+            <div class="canvas-hud">
+              <span class="hud-chip">Origin <strong>(0, 0) m</strong></span>
+              <span class="hud-chip" id="hud-time">t = 0.0 / 0.0 min</span>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Heatmap Canvases -->
+          <div id="heatmap-stage" class="heatmap-stage hidden">
+            <div class="heatmap-grid">
+              <div class="heatmap-pane">
+                <div class="pane-head">
+                  <span class="pane-badge pane-base" id="hm-base-name">Baseline</span>
+                  <span class="pane-metric" id="hm-base-ate">ATE -- m</span>
+                </div>
+                <canvas id="hm-canvas-base"></canvas>
+              </div>
+              <div class="heatmap-pane">
+                <div class="pane-head">
+                  <span class="pane-badge pane-ours" id="hm-ours-name">MARC (Ours)</span>
+                  <span class="pane-metric text-accent" id="hm-ours-ate">ATE -- m</span>
+                </div>
+                <canvas id="hm-canvas-ours"></canvas>
+              </div>
+            </div>
+            <div class="heatmap-colorbar">
+              <span>0.0 m</span>
+              <div class="colorbar-grad"></div>
+              <span id="hm-max-err">10.0 m+</span>
+              <span class="colorbar-note">Instantaneous Euclidean trajectory error ‖p(t) − gt(t)‖₂ vs. thin dark Ground Truth reference</span>
+            </div>
+          </div>
+
+          <!-- Scrubber + Interactive Method Toggles -->
+          <div class="replay-footer">
+            <div class="scrubber-row">
+              <span class="scrub-label">Timeline</span>
+              <input id="time-scrubber" type="range" min="0" max="1000" value="1000" aria-label="Trajectory timeline scrubber" />
+              <span id="scrub-readout" class="scrub-readout">100%</span>
+            </div>
+            <div id="method-legend" class="method-legend" aria-label="Toggle trajectory overlays"></div>
           </div>
         </div>
-        <div class="bench-panel" id="benchPanel"></div>
       </div>
     </section>
 
-    <!-- Long-Horizon Drift -->
+    <!-- Benchmarks -->
+    <section id="benchmarks" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Comprehensive Quantitative Validation</span>
+            <h2>Benchmarks Across 3 Datasets &amp; 10 Model Families</h2>
+            <p class="section-desc">
+              Evaluated with strict out-of-subject held-out protocols: 3-seed means on OFFICEIO (8.71 h),
+              all 10 modern and classical RoNIN hosts across Unseen/Longest-8/Seen splits, and 5-fold cross-user validation on Suite-IN++.
+            </p>
+          </div>
+          <div id="bench-tabs" class="pill-group" role="tablist" aria-label="Benchmark datasets">
+            <button type="button" class="pill-btn active" data-bench="officeio">OFFICEIO (8.7 h)</button>
+            <button type="button" class="pill-btn" data-bench="ronin">RoNIN (10 Architectures)</button>
+            <button type="button" class="pill-btn" data-bench="suiteinpp">Suite-IN++ (Tri-Device)</button>
+          </div>
+        </div>
+
+        <!-- Panel 1: OFFICEIO -->
+        <div id="bench-officeio" class="bench-panel">
+          <div class="bench-two-col">
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <h3>All-8 &amp; Long-3 Error vs. SOTA Baselines</h3>
+                  <p class="card-sub">3-seed mean ATE (m) across all 8 sessions (top) and 38–59 min subset</p>
+                </div>
+                <span class="tag-chip tag-emerald">All-8: 1.42 m · Long-3: 2.12 m</span>
+              </div>
+              <div id="officeio-summary-chart" class="svg-chart-wrap"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <h3>Session Duration Scaling (R7 → R8)</h3>
+                  <p class="card-sub">4.4 min short loops up to 58.7 min continuous workday locomotion</p>
+                </div>
+                <span class="tag-chip tag-cyan">R5: 15.03 m → 2.15 m</span>
+              </div>
+              <div id="officeio-perrec-chart" class="svg-chart-wrap"></div>
+            </div>
+          </div>
+
+          <div class="bench-two-col mt-20">
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <h3>OFFICEIO Complete Comparative Results (All-8 / Long-3)</h3>
+                  <p class="card-sub">ATE, Long-Horizon ATE, 60s Relative Error (RTE-60s), and Final Endpoint Error (PRE %)</p>
+                </div>
+              </div>
+              <div id="officeio-table-wrap" class="table-wrap"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <h3>Paired Smartwatch + Smartphone Benchmark (Paired-5)</h3>
+                  <p class="card-sub">Direct dual-wearable comparison against CoWear, Suite-IN++, RoNIN, and DeepIT</p>
+                </div>
+                <span class="tag-chip tag-amber">RTE-60s: 1.70 → 0.43 m (-74.7%)</span>
+              </div>
+              <div id="officeio-paired-table-wrap" class="table-wrap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: RoNIN 10 Architectures -->
+        <div id="bench-ronin" class="bench-panel hidden">
+          <div class="ronin-controls">
+            <div class="control-cluster">
+              <span class="ctrl-title">Evaluation Split</span>
+              <div id="ronin-split-group" class="seg-group" role="group">
+                <button type="button" class="seg-btn active" data-split="test_unseen">Unseen (32 seq)</button>
+                <button type="button" class="seg-btn" data-split="test_unseen_longest8">Unseen Longest-8</button>
+                <button type="button" class="seg-btn" data-split="test_seen">Seen (32 seq)</button>
+              </div>
+            </div>
+            <div class="control-cluster">
+              <span class="ctrl-title">Coordinate Metric</span>
+              <div id="ronin-metric-group" class="seg-group" role="group">
+                <button type="button" class="seg-btn active" data-metric="2d">2D Euclidean ATE (m)</button>
+                <button type="button" class="seg-btn" data-metric="native">Native Per-Axis RMSE (m)</button>
+              </div>
+            </div>
+            <div class="ronin-summary-badge" id="ronin-split-summary">
+              <strong>10 / 10 Architectures Improved</strong> · Up to -22.8% ATE (-17.4% to 5.32 m Full)
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="card-head">
+              <div>
+                <h3>Universal Improvement Across All 10 Inertial Architectures</h3>
+                <p class="card-sub">Connected dumbbell shift from frozen Host Base → + MARC (Causal Streaming) and diamond marker for Full-Horizon refinement</p>
+              </div>
+              <div class="mini-legend">
+                <span><i class="dot dot-base"></i> Host Base</span>
+                <span><i class="dot dot-ours"></i> + MARC</span>
+                <span><i class="dot dot-full"></i> Full-Horizon</span>
+              </div>
+            </div>
+            <div id="ronin-dumbbell-chart" class="svg-chart-wrap"></div>
+          </div>
+
+          <div class="panel-card mt-20">
+            <div class="card-head">
+              <div>
+                <h3>10-Architecture RoNIN Quantitative Table</h3>
+                <p class="card-sub" id="ronin-table-subtitle">Sorted from lowest post-MARC ATE; covers SE(2)-constrained, mobile CNN, pretrained zero-shot, TCN, and LSTM hosts</p>
+              </div>
+            </div>
+            <div id="ronin-table-wrap" class="table-wrap"></div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Suite-IN++ -->
+        <div id="bench-suiteinpp" class="bench-panel hidden">
+          <div id="suite-cohorts-grid" class="cohort-grid"></div>
+          <div class="bench-two-col mt-20">
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <h3>Leave-Users-Out Generalization Across 11 Unseen Subjects</h3>
+                  <p class="card-sub">5-fold strict cross-user evaluation on 127 tri-device sequences (92 / 127 sequences improved · 8 / 11 subjects lower ATE)</p>
+                </div>
+                <span class="tag-chip tag-violet">Win Rate: 72.4% (92/127)</span>
+              </div>
+              <div id="suite-users-chart" class="svg-chart-wrap"></div>
+            </div>
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <h3>Per-Subject Unseen Breakdown (U01 – U11)</h3>
+                  <p class="card-sub">Exact base vs. MARC ATE, RTE-60s, and per-subject sequence win counts</p>
+                </div>
+              </div>
+              <div id="suite-table-wrap" class="table-wrap"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Long-Horizon Drift Section -->
     <section id="drift" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Long-Horizon Drift (38–59 min)</h2>
-          <div class="drift-legend" id="driftLegend"></div>
+          <div>
+            <span class="eyebrow">Temporal Error Accumulation</span>
+            <h2>Long-Horizon Drift Curves Over 38–59 Minute Walks</h2>
+            <p class="section-desc">
+              All methods begin synchronized at <code>t = 0.0 min, err = 0.0 m</code>. Move your cursor across any curve to inspect
+              minute-by-minute error growth over 1.0 km – 1.5 km continuous office trajectories.
+            </p>
+          </div>
+          <div id="drift-legend" class="drift-legend"></div>
         </div>
-        <div class="drift-grid" id="driftGrid"></div>
+
+        <div id="drift-grid" class="drift-grid"></div>
+      </div>
+    </section>
+
+    <!-- Method Overview (Strictly High-Level Conceptual Architecture) -->
+    <section id="overview" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Conceptual Pipeline</span>
+            <h2>Motion-Aligned Trajectory Calibration Without Retraining Hosts</h2>
+            <p class="section-desc">
+              MARC wraps any frozen single-device or wearable inertial network with two lightweight, interpretable calibration stages.
+            </p>
+          </div>
+        </div>
+
+        <div class="pipeline-grid">
+          <article class="pipe-card">
+            <div class="pipe-step">01 · Backbone Agnostic</div>
+            <h3>Frozen Host Velocity Stream</h3>
+            <p>
+              Accepts continuous 2D horizontal velocity estimates from any existing IMU odometry model—spanning
+              <code>EqNIO O(2)</code>, <code>ResNet18</code>, <code>EfficientNet</code>, <code>IMUNet</code>, <code>TCN</code>, <code>LSTM</code>,
+              and multi-device wearable fusion backbones—without altering host weights.
+            </p>
+          </article>
+          <article class="pipe-card">
+            <div class="pipe-step">02 · Kinematic Alignment</div>
+            <h3>Adaptive Motion &amp; Uncertainty Calibration</h3>
+            <p>
+              Refines speed scale, heading dynamics, and turn-induced bias directly inside each sequence's instantaneous
+              motion frame while emitting calibrated step-level confidence weights to downweight noisy bursts and device transitions.
+            </p>
+          </article>
+          <article class="pipe-card">
+            <div class="pipe-step">03 · Global Consistency</div>
+            <h3>Sliding-Window &amp; Trajectory Constraints</h3>
+            <p>
+              Stabilizes low-frequency yaw windup over minute-to-hour horizons and enforces physically consistent revisit
+              and reversal geometry strictly from onboard IMU signals—even in zero-shot operation on pretrained models.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -199,26 +408,29 @@
     <section id="datasets" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Datasets</h2>
+          <div>
+            <span class="eyebrow">Evaluation Suite</span>
+            <h2>Datasets &amp; Benchmark Scope</h2>
+          </div>
         </div>
-        <div class="dataset-grid" id="datasetGrid"></div>
-        <p class="metrics-footnote">
-          <strong>Metrics:</strong>
-          <code>ATE</code> Absolute Trajectory Error (m) ·
-          <code>RTE-60s</code> 60-second Relative Trajectory Error (m) ·
-          <code>PRE</code> Path Relative Error (% of distance traversed).
-        </p>
+        <div id="datasets-grid" class="datasets-grid"></div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container footer-inner">
-      <span>MARC</span>
-      <a href="https://github.com/fanzhaorui744/-MARC-Motion-Aligned-Residual-Correction-" target="_blank" rel="noopener">GitHub</a>
+      <div>
+        <strong>MARC</strong> · Motion-Aligned Calibration for Long-Horizon Wearable Inertial Odometry
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/fanzhaorui744" target="_blank" rel="noopener">GitHub Profile ↗</a>
+        <a href="#top">Back to Top ↑</a>
+      </div>
     </div>
   </footer>
 
+  <div id="svg-tooltip" class="svg-tooltip hidden" role="tooltip"></div>
   <script src="js/app.js"></script>
 </body>
 </html>

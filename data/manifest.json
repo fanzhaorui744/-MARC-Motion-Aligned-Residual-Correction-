@@ -1,1 +1,121 @@
-{"datasets":[{"key":"officeio","label":"OFFICEIO (Our Dataset)","file":"data/traj_officeio.json","sequences":[{"id":"officeio_r8","title":"R8 \u00b7 58.7 min","best_ate_m":1.95,"headline_gain_pct":-80.5},{"id":"officeio_r1","title":"R1 \u00b7 22.4 min","best_ate_m":1.38,"headline_gain_pct":-71.0},{"id":"officeio_r4","title":"R4 \u00b7 38.0 min","best_ate_m":2.21,"headline_gain_pct":-68.1},{"id":"officeio_r6","title":"R6 \u00b7 5.5 min","best_ate_m":1.34,"headline_gain_pct":-22.0},{"id":"officeio_r7","title":"R7 \u00b7 4.4 min","best_ate_m":0.15,"headline_gain_pct":-4.9}]},{"key":"ronin","label":"RoNIN (Smartphone)","file":"data/traj_ronin.json","sequences":[{"id":"ronin_a053_3","title":"Seq a053_3 \u00b7 Unseen","best_ate_m":3.39,"headline_gain_pct":-22.4},{"id":"ronin_a057_2","title":"Seq a057_2 \u00b7 Unseen","best_ate_m":5.49,"headline_gain_pct":-30.9},{"id":"ronin_a011_2","title":"Seq a011_2 \u00b7 Seen","best_ate_m":5.6,"headline_gain_pct":-23.1},{"id":"ronin_a052_2","title":"Seq a052_2 \u00b7 Unseen","best_ate_m":6.5,"headline_gain_pct":-21.9},{"id":"ronin_a024_1","title":"Seq a024_1 \u00b7 Unseen","best_ate_m":2.68,"headline_gain_pct":-20.5}]},{"key":"suiteinpp","label":"Suite-IN++ (Tri-Device)","file":"data/traj_suiteinpp.json","sequences":[{"id":"suite_long4","title":"Long Handheld 4","best_ate_m":2.45,"headline_gain_pct":-49.6},{"id":"suite_sit7","title":"Earbuds Sit-Walk 7","best_ate_m":2.15,"headline_gain_pct":-33.7},{"id":"suite_l5","title":"Handheld Loop 5","best_ate_m":1.87,"headline_gain_pct":-30.7},{"id":"suite_u08_h2","title":"Unseen User U08","best_ate_m":2.18,"headline_gain_pct":-23.0},{"id":"suite_u03_h4","title":"Unseen User U03","best_ate_m":2.49,"headline_gain_pct":-23.0}]}]}
+{
+  "datasets": [
+    {
+      "key": "officeio",
+      "label": "OFFICEIO (Hour-Scale Indoor)",
+      "file": "data/traj_officeio.json",
+      "sequences": [
+        {
+          "id": "officeio_r1",
+          "title": "R1 \u00b7 22.4 min",
+          "best_ate_m": 1.46,
+          "headline_gain_pct": -69.4
+        },
+        {
+          "id": "officeio_r4",
+          "title": "R4 \u00b7 38.0 min",
+          "best_ate_m": 2.33,
+          "headline_gain_pct": -66.4
+        },
+        {
+          "id": "officeio_r5",
+          "title": "R5 \u00b7 54.3 min",
+          "best_ate_m": 2.36,
+          "headline_gain_pct": -84.3
+        },
+        {
+          "id": "officeio_r6",
+          "title": "R6 \u00b7 5.5 min",
+          "best_ate_m": 1.13,
+          "headline_gain_pct": -34.5
+        },
+        {
+          "id": "officeio_r7",
+          "title": "R7 \u00b7 4.4 min",
+          "best_ate_m": 0.16,
+          "headline_gain_pct": 5.5
+        },
+        {
+          "id": "officeio_r8",
+          "title": "R8 \u00b7 58.7 min",
+          "best_ate_m": 2.06,
+          "headline_gain_pct": -79.5
+        }
+      ]
+    },
+    {
+      "key": "ronin",
+      "label": "RoNIN (10 Architectures)",
+      "file": "data/traj_ronin.json",
+      "sequences": [
+        {
+          "id": "ronin_a055_2",
+          "title": "Seq a055_2 \u00b7 Unseen",
+          "best_ate_m": 5.78,
+          "headline_gain_pct": -52.1
+        },
+        {
+          "id": "ronin_a042_2",
+          "title": "Seq a042_2 \u00b7 Unseen",
+          "best_ate_m": 2.89,
+          "headline_gain_pct": -41.7
+        },
+        {
+          "id": "ronin_a032_1",
+          "title": "Seq a032_1 \u00b7 Unseen",
+          "best_ate_m": 3.37,
+          "headline_gain_pct": -36.0
+        },
+        {
+          "id": "ronin_a006_2",
+          "title": "Seq a006_2 \u00b7 Unseen",
+          "best_ate_m": 6.51,
+          "headline_gain_pct": -16.7
+        },
+        {
+          "id": "ronin_a030_3",
+          "title": "Seq a030_3 \u00b7 Seen",
+          "best_ate_m": 1.93,
+          "headline_gain_pct": -58.1
+        }
+      ]
+    },
+    {
+      "key": "suiteinpp",
+      "label": "Suite-IN++ (Tri-Device)",
+      "file": "data/traj_suiteinpp.json",
+      "sequences": [
+        {
+          "id": "suite_u04_m1",
+          "title": "Unseen User U04 \u00b7 Mixed 1",
+          "best_ate_m": 2.0,
+          "headline_gain_pct": -68.5
+        },
+        {
+          "id": "suite_u04_m2",
+          "title": "Unseen User U04 \u00b7 Mixed 2",
+          "best_ate_m": 1.01,
+          "headline_gain_pct": -80.2
+        },
+        {
+          "id": "suite_u06_m1",
+          "title": "Unseen User U06 \u00b7 Mixed 1",
+          "best_ate_m": 4.48,
+          "headline_gain_pct": -45.9
+        },
+        {
+          "id": "suite_hh_diff4",
+          "title": "Handheld Diff 4 \u00b7 Standard",
+          "best_ate_m": 1.24,
+          "headline_gain_pct": -62.8
+        },
+        {
+          "id": "suite_mix13",
+          "title": "Mixed-Carry 13 \u00b7 Standard",
+          "best_ate_m": 2.12,
+          "headline_gain_pct": -47.4
+        }
+      ]
+    }
+  ]
+}

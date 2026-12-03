@@ -1,95 +1,82 @@
-<div align="center">
+# MARC: Motion-Aligned Calibration for Hour-Scale Wearable Inertial Odometry
 
-# MARC — Long-Horizon Inertial Trajectory Reconstruction
+[![Live Interactive Showcase](https://img.shields.io/badge/Interactive-Project_Page-00896B?style=for-the-badge)](index.html)
+[![RoNIN 10-Host SOTA](https://img.shields.io/badge/RoNIN_Hosts-10_%2F_10_Improved-0891B2?style=for-the-badge)](#ronin-10-architecture-sota-suite)
+[![OFFICEIO Long-Horizon](https://img.shields.io/badge/OFFICEIO_All--8-1.42_m_ATE-0284C7?style=for-the-badge)](#officeio-hour-scale-indoor-benchmark)
 
-**Benchmark Results & Interactive Multi-Method Trajectory Observatory**
-
-[![Datasets](https://img.shields.io/badge/Benchmarks-OFFICEIO%20%C2%B7%20RoNIN%20%C2%B7%20Suite--IN%2B%2B-00A884?style=for-the-badge)](https://fanzhaorui744.github.io/-MARC-Motion-Aligned-Residual-Correction-/)
-[![Interactive Demo](https://img.shields.io/badge/Interactive%20Demo-Launch%20Live%20Observatory-00F5D4?style=for-the-badge&logo=googlechrome&logoColor=041218)](https://fanzhaorui744.github.io/-MARC-Motion-Aligned-Residual-Correction-/)
-
-### 👉 [**Launch Interactive Trajectory Observatory (3 Datasets × Top 5 Live Replay)**](https://fanzhaorui744.github.io/-MARC-Motion-Aligned-Residual-Correction-/)
-
-*Draw real trajectories dynamically from the origin against the black Ground Truth path, toggle individual competing algorithms on/off, switch between overlay & split-screen views, and inspect hour-scale drift dynamics.*
-
-</div>
-
----
-
-## Live Dynamic Trajectory Preview
+Purely inertial human dead reckoning suffers severe heading windup and scale drift over multi-minute and hour-scale walks. **MARC** wraps frozen pre-trained inertial odometry backbones—without altering host weights or requiring cameras, GNSS, UWB, or floorplans—with a lightweight motion-aligned kinematic calibrator and global trajectory consistency refinement.
 
 <p align="center">
-  <img src="assets/demo_preview.gif" alt="Dynamic trajectory reconstruction animation across OFFICEIO, RoNIN, and Suite-IN++" width="100%" />
+  <img src="assets/hero_comparison.png" alt="MARC Hour-Scale Trajectory Comparison" width="100%" />
 </p>
 
+## Highlights
+
+- **-82.3% ATE on Hour-Scale Indoor Walks (OFFICEIO)**: Cuts 3-seed All-8 ATE from **8.02 m** (TartanIMU) and **5.18 m** (Phone-Only) down to **1.42 m**, with **0.56% PRE**.
+- **-80.1% Long-Horizon Drift (38–59 min)**: Reduces Long-3 ATE from **10.66 m** to **2.12 m**, achieving **15.03 m -> 2.15 m** (3-seed) on the 54.3-minute R5 session and **10.03 m -> 2.75 m** on R8 (58.7 min).
+- **10 / 10 RoNIN SOTA Architectures Improved**: Boosts every tested architecture—including **EqNIO O(2)** (**6.44 m -> 5.84 m**, **5.32 m** full-horizon), zero-shot **RoNIN-Pretrained** (**7.24 m -> 6.49 m**), **EfficientNet-B0**, **RoNIN-ResNet18**, **IMUNet**, **MobileNet / V2**, **MnasNet**, **RoNIN-TCN**, and **RoNIN-LSTM**.
+- **-74.7% 60s Relative Error vs. CoWear**: Lowers Paired-5 RTE-60s from **1.70 m** to **0.43 m** on multi-device wearable walks.
+- **72.4% Unseen-User Win Rate on Suite-IN++**: Improves **92 / 127** held-out tri-device sequences (**4.94 m -> 4.24 m ATE**, **5.40 m -> 4.81 m RTE-60s**) across **8 / 11** completely unseen subjects.
+
 <p align="center">
-  <img src="assets/hero_comparison.png" alt="Multi-method trajectory comparison on OFFICEIO, RoNIN, and Suite-IN++" width="100%" />
+  <img src="assets/demo_preview.gif" alt="Synchronized Hour-Scale Replay Preview" width="88%" />
 </p>
 
 ---
 
-## Key Quantitative Highlights
-
-| Benchmark | Comparison | Metric | Baseline | **MARC (Ours)** | Improvement |
-|---|---|---|---:|---:|---:|
-| **OFFICEIO** (All 8 Sessions) | vs. TartanIMU | ATE (m) | 8.02 | **2.58** | **-67.9%** |
-| **OFFICEIO** (Long 3: 38–59 min) | vs. Phone-Only Baseline | ATE (m) | 10.66 | **4.99** | **-53.2%** |
-| **OFFICEIO** (Paired-5) | vs. CoWear | RTE-60s (m) | 1.70 | **0.61** | **-64.0%** |
-| **RoNIN-TCN** (Unseen Subjects, 32 seq) | vs. RoNIN-TCN | ATE (m) | 10.73 | **8.97** | **-16.4%** |
-| **Suite-IN++** (Unseen Users, 127 seq) | vs. Suite-IN++ | ATE (m) | 5.57 | **5.21** | **11 / 11 Users (81.4% Win Rate)** |
+## Quantitative Results Overview
 
 <p align="center">
-  <img src="assets/benchmark_overview.png" alt="Quantitative benchmark summary across OFFICEIO, RoNIN, and Suite-IN++" width="100%" />
+  <img src="assets/benchmark_overview.png" alt="MARC Multi-Benchmark Quantitative Overview" width="100%" />
 </p>
 
----
+### OFFICEIO (8.71 h Continuous Indoor Locomotion)
 
-## Detailed Benchmark Comparisons
+| Method | All-8 ATE ↓ | Long-3 ATE ↓ | RTE-60s ↓ | PRE (%) ↓ |
+| :--- | :---: | :---: | :---: | :---: |
+| TartanIMU | 8.02 m | 12.18 m | 1.30 m | 1.99% |
+| RoNIN | 5.75 m | 12.34 m | 0.61 m | 1.36% |
+| EqNIO | 5.73 m | 11.33 m | 0.56 m | 1.43% |
+| Phone-Only Baseline | 5.18 m | 10.66 m | 0.52 m | — |
+| Multi-Device Baseline | 3.83 m | 7.72 m | 0.49 m | — |
+| **MARC (Ours)** | **1.42 m** | **2.12 m** | **0.47 m** | **0.56%** |
 
-### 1. OFFICEIO — Long-Horizon Indoor Locomotion (up to 58.7 min)
-
-**All 8 Test Recordings**
-
-| Method | All-8 ATE (m) ↓ | Long-3 ATE (m) ↓ | RTE-60s (m) ↓ | PRE (%) ↓ |
-|---|---:|---:|---:|---:|
-| TartanIMU | 8.02 | 12.18 | 1.30 | 1.99% |
-| RoNIN | 5.75 | 12.34 | 0.61 | 1.36% |
-| EqNIO | 5.73 | 11.33 | 0.56 | 1.43% |
-| Phone-Only Baseline | 5.18 | 10.66 | 0.52 | — |
-| Multi-Device Baseline | 3.83 | 7.72 | 0.49 | — |
-| **MARC (Ours)** | **2.58** | **4.99** | **0.47** | **0.74%** |
-
-**Paired-5 Dual-Device Recordings (Phone + Watch)**
-
-| Method | Paired-5 ATE (m) ↓ | RTE-60s (m) ↓ | PRE (%) ↓ |
-|---|---:|---:|---:|
-| DeepIT | 13.14 | 4.25 | 4.38% |
-| Suite-IN++ | 7.18 | 0.73 | 2.31% |
-| RoNIN | 6.36 | 0.58 | 1.69% |
-| CoWear | 3.89 | 1.70 | 2.18% |
-| **MARC (Ours)** | **3.12** | **0.61** | **1.02%** |
-
-### 2. RoNIN — Smartphone Pedestrian Navigation (32 Test Sequences per Split)
-
-| Backbone | Split | Baseline ATE (m) ↓ | **MARC (Ours) ATE (m) ↓** | Reduction |
-|---|---|---:|---:|---:|
-| RoNIN-ResNet18 | Seen | 5.34 | **5.05** | **-5.4%** |
-| RoNIN-ResNet18 | Unseen | 7.95 | **7.57** | **-4.8%** |
-| RoNIN-TCN | Seen | 6.91 | **5.76** | **-16.6%** |
-| RoNIN-TCN | Unseen | 10.73 | **8.97** | **-16.4%** |
-| RoNIN-LSTM | Seen | 5.98 | **5.78** | **-3.3%** |
-| RoNIN-LSTM | Unseen | 10.29 | **9.30** | **-9.6%** |
-
-### 3. Suite-IN++ — Tri-Device Wearable Generalization
-
-| Cohort | Suite-IN++ ATE (m) ↓ | **+ MARC (Ours) ATE (m) ↓** | RTE-60s (m) ↓ | Sequence Win Rate |
-|---|---:|---:|---:|---:|
-| Official Test (45 seq) | 3.19 | **2.97** | 3.59 → **3.33** | 69.6% |
-| 11 Unseen Users (127 seq) | 5.57 | **5.21** | 5.72 → **5.40** | **81.4% (11 / 11 Users)** |
+On the paired Smartwatch + Smartphone subset (**Paired-5**), MARC reaches **1.52 m ATE**, **0.43 m RTE-60s** (`-74.7%` vs. CoWear `1.70 m`), and **0.65% PRE**.
 
 ---
 
-## Datasets Overview
+### RoNIN 10-Architecture SOTA Suite (`test_unseen`, 32 Sequences)
 
-- **OFFICEIO**: Real-world indoor workday benchmark with synchronized smartphone and smartwatch inertial sensors across 32 sessions (8.71 h total, 5.05 h paired), featuring continuous evaluation recordings up to **58.7 minutes**.
-- **RoNIN**: Public smartphone pedestrian navigation benchmark covering handheld, pocket, and bag carrying modes across **Seen** and **Unseen** subjects (32 test trajectories per split) evaluated over ResNet18, TCN, and LSTM backbones.
-- **Suite-IN++**: Synchronized tri-device wearable benchmark (**Smartphone + Smartwatch + Earbuds**) comprising 45 standard test sequences and 127 sequences across **11 completely unseen subjects**.
+| Architecture | Family | Adaptation | Base ATE ↓ | + MARC ↓ | Full-Horizon ↓ | Δ vs. Base |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **EqNIO (O(2))** | O(2)-Symmetry | Trained Adapter + Backend | 6.44 m | **5.84 m** | **5.32 m** | **-9.4% (-17.4% full)** |
+| **RoNIN-Pretrained** | Official ResNet18 | Zero-Training Backend | 7.24 m | **6.49 m** | 6.53 m | **-10.3%** |
+| **EfficientNet-B0** | Mobile CNN | Trained Adapter + Backend | 7.33 m | **6.54 m** | **6.49 m** | **-10.8% (-11.5% full)** |
+| **RoNIN-ResNet18** | 1D ResNet CNN (512D) | Trained Adapter + Backend | 7.95 m | **6.86 m** | 6.91 m | **-13.7%** |
+| **IMUNet** | Depthwise ResNet | Trained Adapter + Backend | 8.53 m | **7.34 m** | **7.32 m** | **-13.9% (-14.1% full)** |
+| **MobileNet** | Separable CNN | Trained Adapter + Backend | 8.54 m | **7.44 m** | **7.06 m** | **-12.8% (-17.3% full)** |
+| **MnasNet** | NAS Mobile CNN | Trained Adapter + Backend | 8.38 m | **7.65 m** | **7.24 m** | **-8.7% (-13.6% full)** |
+| **MobileNetV2** | Mobile Inverted CNN | Trained Adapter + Backend | 8.54 m | **7.89 m** | **7.82 m** | **-7.7% (-8.5% full)** |
+| **RoNIN-TCN** | Temporal ConvNet | Trained Adapter + Backend | 10.73 m | **8.28 m** | — | **-22.8%** |
+| **RoNIN-LSTM** | Recurrent BiLSTM | Trained Adapter + Backend | 10.29 m | **8.58 m** | — | **-16.7%** |
+
+---
+
+### Suite-IN++ (Tri-Device Phone + Watch + Earbuds)
+
+| Evaluation Cohort | Scale | Base ATE ↓ | + MARC ATE ↓ | Base RTE-60s ↓ | + MARC RTE-60s ↓ | Win Rate |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Standard Test** | 45 sequences | 3.10 m | **2.89 m** | 3.39 m | **3.20 m** | **65.9%** |
+| **Unseen Users (5-Fold CV)** | 127 seq · 11 subjects | 4.94 m | **4.24 m** | 5.40 m | **4.81 m** | **72.4% (92 / 127)** |
+
+---
+
+## Local Interactive Preview
+
+Run any static HTTP server from this directory:
+
+```bash
+python -m http.server 8080
+```
+
+Then open [http://localhost:8080](http://localhost:8080) to explore the Light/Dark scientific interface, Side-by-Side Error Heatmap mode, 10-Architecture RoNIN suite toggles, and interactive 38–59 minute drift curves.
