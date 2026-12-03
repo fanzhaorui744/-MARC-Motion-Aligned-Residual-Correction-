@@ -103,10 +103,45 @@
     }
   }
 
+  const pendingScriptLoads = {};
+
+  function loadJsonBundleScript(url) {
+    if (window.__MARC_DATA && window.__MARC_DATA[url]) {
+      return Promise.resolve(window.__MARC_DATA[url]);
+    }
+    const jsUrl = url.replace(/\.json($|\?)/, ".js$1");
+    if (pendingScriptLoads[jsUrl]) return pendingScriptLoads[jsUrl];
+    pendingScriptLoads[jsUrl] = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = jsUrl;
+      s.async = true;
+      s.onload = () => {
+        if (window.__MARC_DATA && window.__MARC_DATA[url]) {
+          resolve(window.__MARC_DATA[url]);
+        } else {
+          reject(new Error("Bundle script loaded without key: " + url));
+        }
+      };
+      s.onerror = () => reject(new Error("Failed to load script bundle: " + jsUrl));
+      document.head.appendChild(s);
+    });
+    return pendingScriptLoads[jsUrl];
+  }
+
   async function fetchJson(url) {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error("Failed to load " + url + ": " + res.status);
-    return res.json();
+    if (window.__MARC_DATA && window.__MARC_DATA[url]) {
+      return window.__MARC_DATA[url];
+    }
+    if (window.location.protocol === "file:") {
+      return loadJsonBundleScript(url);
+    }
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Failed to load " + url + ": " + res.status);
+      return await res.json();
+    } catch (err) {
+      return loadJsonBundleScript(url);
+    }
   }
 
   function showTooltip(evt, html) {
@@ -1076,5 +1111,9 @@
 
   init().catch((err) => {
     console.error("MARC Showcase failed to initialize:", err);
+    if (els.seqTitle) els.seqTitle.textContent = "Unable to load showcase data";
+    if (els.seqSubtitle) {
+      els.seqSubtitle.textContent = "If opening over the web, check network access; locally run `python -m http.server 8080` or open index.html directly.";
+    }
   });
 })();

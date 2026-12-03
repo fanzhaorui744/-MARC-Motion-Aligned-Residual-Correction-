@@ -1,6 +1,6 @@
 # MARC: Motion-Aligned Calibration for Hour-Scale Wearable Inertial Odometry
 
-[![Live Interactive Showcase](https://img.shields.io/badge/Interactive-Project_Page-00896B?style=for-the-badge)](index.html)
+[![Live Interactive Showcase](https://img.shields.io/badge/Interactive-Project_Page-00896B?style=for-the-badge)](https://fanzhaorui744.github.io/-MARC-Motion-Aligned-%52esidual-Correction-/)
 [![RoNIN 10-Host SOTA](https://img.shields.io/badge/RoNIN_Hosts-10_%2F_10_Improved-0891B2?style=for-the-badge)](#ronin-10-architecture-sota-suite)
 [![OFFICEIO Long-Horizon](https://img.shields.io/badge/OFFICEIO_All--8-1.42_m_ATE-0284C7?style=for-the-badge)](#officeio-hour-scale-indoor-benchmark)
 
@@ -71,9 +71,11 @@ On the paired Smartwatch + Smartphone subset (**Paired-5**), MARC reaches **1.52
 
 ---
 
-## Local Interactive Preview
+## Interactive Showcase & Local Preview
 
-Run any static HTTP server from this directory:
+- **Online Project Page** (requires GitHub Pages enabled on `main / root`): [MARC Interactive Showcase](https://fanzhaorui744.github.io/-MARC-Motion-Aligned-%52esidual-Correction-/)
+- **Direct Local Open**: Double-click `index.html` in any modern browser (offline JS data bundles are included automatically for `file://`).
+- **Local HTTP Server** (optional):
 
 ```bash
 python -m http.server 8080
