@@ -1,8 +1,10 @@
 # MARC: Motion-Aligned Calibration for Hour-Scale Wearable Inertial Odometry
 
-[![Live Interactive Showcase](https://img.shields.io/badge/Interactive-Project_Page-00896B?style=for-the-badge)](https://fanzhaorui744.github.io/-MARC-Motion-Aligned-%52esidual-Correction-/)
-[![RoNIN 10-Host SOTA](https://img.shields.io/badge/RoNIN_Hosts-10_%2F_10_Improved-0891B2?style=for-the-badge)](#ronin-10-architecture-sota-suite)
+[![Live Interactive Showcase](https://img.shields.io/badge/Interactive-Project_Page-00896B?style=for-the-badge)](https://fanzhaorui744.github.io/-MARC-Motion-Aligned-Residual-Correction-/)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-0F172A?style=for-the-badge&logo=github)](https://github.com/fanzhaorui744/-MARC-Motion-Aligned-Residual-Correction-)
 [![OFFICEIO Long-Horizon](https://img.shields.io/badge/OFFICEIO_All--8-1.42_m_ATE-0284C7?style=for-the-badge)](#officeio-hour-scale-indoor-benchmark)
+[![RoNIN 10-Host SOTA](https://img.shields.io/badge/RoNIN_Hosts-10_%2F_10_Improved-0891B2?style=for-the-badge)](#ronin-10-architecture-sota-suite)
+[![Suite-IN++ Win Rate](https://img.shields.io/badge/Suite--IN%2B%2B-72.4%25_Win_Rate-7C3AED?style=for-the-badge)](#suite-in-tri-device-phone--watch--earbuds)
 
 Purely inertial human dead reckoning suffers severe heading windup and scale drift over multi-minute and hour-scale walks. **MARC** wraps frozen pre-trained inertial odometry backbones—without altering host weights or requiring cameras, GNSS, UWB, or floorplans—with a lightweight motion-aligned kinematic calibrator and global trajectory consistency refinement.
 
@@ -73,7 +75,7 @@ On the paired Smartwatch + Smartphone subset (**Paired-5**), MARC reaches **1.52
 
 ## Interactive Showcase & Local Preview
 
-- **Online Project Page** (requires GitHub Pages enabled on `main / root`): [MARC Interactive Showcase](https://fanzhaorui744.github.io/-MARC-Motion-Aligned-%52esidual-Correction-/)
+- **Online Project Page**: [MARC Interactive Showcase](https://fanzhaorui744.github.io/-MARC-Motion-Aligned-Residual-Correction-/)
 - **Direct Local Open**: Double-click `index.html` in any modern browser (offline JS data bundles are included automatically for `file://`).
 - **Local HTTP Server** (optional):
 
@@ -82,3 +84,17 @@ python -m http.server 8080
 ```
 
 Then open [http://localhost:8080](http://localhost:8080) to explore the Light/Dark scientific interface, Side-by-Side Error Heatmap mode, 10-Architecture RoNIN suite toggles, and interactive 38–59 minute drift curves.
+
+---
+
+## Citation
+
+If you find **MARC** or our interactive benchmark explorer helpful in your research, please cite:
+
+```bibtex
+@misc{marc2026inertial,
+  title  = {MARC: Motion-Aligned Calibration for Hour-Scale Wearable Inertial Odometry},
+  year   = {2026},
+  url    = {https://github.com/fanzhaorui744/-MARC-Motion-Aligned-Residual-Correction-}
+}
+```

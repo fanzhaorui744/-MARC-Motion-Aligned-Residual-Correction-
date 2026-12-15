@@ -66,6 +66,7 @@
           <a href="#demo" class="btn btn-primary">Launch Interactive Replay</a>
           <a href="#benchmarks" class="btn btn-ghost">Explore 10-Host SOTA Suite</a>
           <a href="#drift" class="btn btn-ghost">Inspect 38–59 min Drift Curves</a>
+          <a href="https://github.com/fanzhaorui744/-MARC-Motion-Aligned-Residual-Correction-" class="btn btn-ghost" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
 
         <div id="kpi-strip" class="kpi-strip" aria-live="polite">
@@ -416,6 +417,26 @@
         <div id="datasets-grid" class="datasets-grid"></div>
       </div>
     </section>
+
+    <!-- Citation -->
+    <section id="citation" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Reference</span>
+            <h2>BibTeX Citation</h2>
+          </div>
+          <button type="button" id="copy-bib-btn" class="ctrl-btn">Copy BibTeX</button>
+        </div>
+        <div class="panel-card">
+          <pre id="bibtex-block" style="margin:0; overflow-x:auto; font-family:var(--font-mono); font-size:0.84rem; line-height:1.55; color:var(--text);">@misc{marc2026inertial,
+  title  = {MARC: Motion-Aligned Calibration for Hour-Scale Wearable Inertial Odometry},
+  year   = {2026},
+  url    = {https://github.com/fanzhaorui744/-MARC-Motion-Aligned-Residual-Correction-}
+}</pre>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -424,6 +445,7 @@
         <strong>MARC</strong> · Motion-Aligned Calibration for Long-Horizon Wearable Inertial Odometry
       </div>
       <div class="footer-links">
+        <a href="https://github.com/fanzhaorui744/-MARC-Motion-Aligned-Residual-Correction-" target="_blank" rel="noopener">GitHub Repository ↗</a>
         <a href="https://github.com/fanzhaorui744" target="_blank" rel="noopener">GitHub Profile ↗</a>
         <a href="#top">Back to Top ↑</a>
       </div>
@@ -432,5 +454,19 @@
 
   <div id="svg-tooltip" class="svg-tooltip hidden" role="tooltip"></div>
   <script src="js/app.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById("copy-bib-btn");
+      var pre = document.getElementById("bibtex-block");
+      if (btn && pre && navigator.clipboard) {
+        btn.addEventListener("click", function () {
+          navigator.clipboard.writeText(pre.textContent).then(function () {
+            btn.textContent = "Copied ✓";
+            setTimeout(function () { btn.textContent = "Copy BibTeX"; }, 1800);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
